@@ -1,0 +1,57 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.voltar {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--cor-primaria);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.acompanhar {
+  margin-left: auto;
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.situacao {
+  font-size: 0.95rem;
+}
+
+.cartao-situacao,
+.metadados {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.despacho {
+  color: var(--cor-apagada);
+}
+
+.ementa {
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+    color: var(--cor-apagada);
+  }
+
+  p {
+    margin: 0;
+  }
+}

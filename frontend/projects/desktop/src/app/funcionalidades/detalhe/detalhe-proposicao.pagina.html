@@ -1,0 +1,60 @@
+<button type="button" class="voltar" (click)="voltar()">← Voltar</button>
+
+@if (erro(); as mensagem) {
+  <p class="erro" role="alert">{{ mensagem }}</p>
+} @else if (proposicao(); as proposicao) {
+  <header class="titulo">
+    <h1>{{ proposicao.referencia }}</h1>
+    @if (proposicao.situacao; as situacao) {
+      <span class="selo situacao">{{ situacao.descricao ?? 'Situação não informada' }}</span>
+    }
+    <button
+      class="botao acompanhar"
+      [class.botao-secundario]="acompanhada()"
+      type="button"
+      [attr.aria-pressed]="acompanhada()"
+      [disabled]="alterandoAcompanhamento()"
+      (click)="alternarAcompanhamento(proposicao.id)"
+    >
+      {{ acompanhada() ? '✓ Acompanhando' : 'Acompanhar' }}
+    </button>
+  </header>
+
+  @if (erroAcompanhamento(); as mensagem) {
+    <p class="erro" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (proposicao.situacao; as situacao) {
+    <section class="cartao cartao-situacao" aria-label="Situação atual">
+      <div><strong>Onde está:</strong> {{ situacao.siglaOrgao | nomeOrgao }}</div>
+      <div><strong>Última movimentação:</strong> {{ situacao.atualizadaEm | date: 'dd/MM/yyyy' }}</div>
+      @if (situacao.descricaoTramitacao) {
+        <div><strong>O que aconteceu:</strong> {{ situacao.descricaoTramitacao }}</div>
+      }
+      @if (situacao.despacho) {
+        <div class="despacho"><strong>Despacho:</strong> {{ situacao.despacho }}</div>
+      }
+    </section>
+  }
+
+  <section class="cartao ementa" aria-label="Ementa oficial">
+    <h2>Ementa oficial</h2>
+    <p>{{ proposicao.ementa }}</p>
+  </section>
+
+  <app-painel-resumo [idProposicao]="proposicao.id" />
+
+  <section class="cartao metadados">
+    @if (proposicao.apresentadaEm) {
+      <div><strong>Apresentada em:</strong> {{ proposicao.apresentadaEm | date: 'dd/MM/yyyy' }}</div>
+    }
+    @if (proposicao.palavrasChave) {
+      <div><strong>Palavras-chave:</strong> {{ proposicao.palavrasChave }}</div>
+    }
+    @if (proposicao.urlInteiroTeor) {
+      <div><a [href]="proposicao.urlInteiroTeor" target="_blank" rel="noopener">Ler o texto completo (inteiro teor)</a></div>
+    }
+  </section>
+} @else {
+  <p aria-live="polite">Carregando proposição…</p>
+}

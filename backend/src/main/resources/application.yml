@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: tcc-camara
+  main:
+    banner-mode: off
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 0
+
+server:
+  address: 127.0.0.1
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  banco:
+    caminho: ${TCC_CAMARA_BANCO:${user.home}/.tcc-camara/tcc-camara.db}
+  camara:
+    url-base: https://dadosabertos.camara.leg.br/api/v2
+    tempo-limite: 15s
+  ia:
+    url-base: ${TCC_CAMARA_URL_JUREMA:https://api.jurema.ai/v1}
+    chave: ${TCC_CAMARA_JUREMA_CHAVE:}
+    modelo: ${TCC_CAMARA_MODELO:jurema-raiz}
+    temperatura: 0.2
+    contexto-maximo: 32768
+    tempo-limite: 5m
+    registrar-requisicoes: ${TCC_CAMARA_LOG_IA:false}

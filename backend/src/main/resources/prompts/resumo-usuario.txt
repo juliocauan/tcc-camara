@@ -1,0 +1,15 @@
+Proposição: {{referencia}}
+
+Ementa oficial:
+{{ementa}}
+
+Explicação da ementa:
+{{ementaDetalhada}}
+
+Palavras-chave:
+{{palavrasChave}}
+
+Texto completo da proposição (inteiro teor):
+{{inteiroTeor}}
+
+Explique esta proposição seguindo as regras.

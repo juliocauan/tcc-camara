@@ -1,0 +1,52 @@
+<h1>Buscar proposições</h1>
+
+<form class="filtros cartao" [formGroup]="formulario" (ngSubmit)="buscar()">
+  <label>
+    Tipo
+    <select formControlName="tipo">
+      <option value="">Todos</option>
+      @for (tipo of tiposProposicao; track tipo.sigla) {
+        <option [value]="tipo.sigla">{{ tipo.rotulo }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Número
+    <input type="number" formControlName="numero" min="1" />
+  </label>
+  <label>
+    Ano
+    <input type="number" formControlName="ano" min="1946" />
+  </label>
+  <label class="palavras-chave">
+    Tema ou palavra-chave
+    <input type="search" formControlName="palavrasChave" placeholder="ex.: educação, saúde, motorista" />
+  </label>
+  <button class="botao" type="submit" [disabled]="carregando()">Buscar</button>
+</form>
+
+@if (erro(); as mensagem) {
+  <p class="erro" role="alert">{{ mensagem }}</p>
+}
+
+@if (carregando()) {
+  <p aria-live="polite">Buscando…</p>
+} @else {
+  <ul class="resultados">
+    @for (proposicao of proposicoes(); track proposicao.id) {
+      <li class="cartao">
+        <app-cartao-proposicao [proposicao]="proposicao" />
+      </li>
+    } @empty {
+      <li class="vazio">Nenhuma proposição encontrada com esses filtros.</li>
+    }
+  </ul>
+
+  <nav class="paginacao" aria-label="Páginas">
+    <button class="botao" type="button" [disabled]="pagina() === 1" (click)="buscar(pagina() - 1)">Anterior</button>
+    <span>Página {{ pagina() }}</span>
+    <button class="botao" type="button" [disabled]="proposicoes().length === 0" (click)="buscar(pagina() + 1)">
+      Próxima
+    </button>
+  </nav>
+}

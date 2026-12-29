@@ -1,0 +1,26 @@
+<h1>Proposições acompanhadas</h1>
+
+@if (erro(); as mensagem) {
+  <p class="erro" role="alert">{{ mensagem }}</p>
+}
+
+@if (acompanhadas(); as acompanhadas) {
+  <ul class="resultados">
+    @for (item of acompanhadas; track item.proposicao.id) {
+      <li class="cartao">
+        <app-cartao-proposicao [proposicao]="item.proposicao">
+          <span class="data">· acompanhando desde {{ item.acompanhadaDesde | date: 'dd/MM/yyyy' }}</span>
+        </app-cartao-proposicao>
+        <button class="botao botao-secundario" type="button" (click)="deixarDeAcompanhar(item.proposicao.id)">
+          Deixar de acompanhar
+        </button>
+      </li>
+    } @empty {
+      <li class="vazio">
+        Você ainda não acompanha nenhuma proposição. Abra uma proposição e clique em “Acompanhar”.
+      </li>
+    }
+  </ul>
+} @else if (!erro()) {
+  <p aria-live="polite">Carregando…</p>
+}

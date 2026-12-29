@@ -1,0 +1,77 @@
+<section class="cartao resumo" aria-live="polite">
+  @if (resumo(); as resumo) {
+    <h2>Entenda a proposta</h2>
+    <p class="destaque" data-testid="resumo-simples">
+      <app-texto-com-termos [texto]="resumo.resumoSimples" [termos]="resumo.termosExplicados" />
+    </p>
+
+    <div class="blocos">
+      @if (resumo.oQueMuda) {
+        <article class="bloco">
+          <h3>O que muda</h3>
+          <p><app-texto-com-termos [texto]="resumo.oQueMuda" [termos]="resumo.termosExplicados" /></p>
+        </article>
+      }
+      @if (resumo.quemEAfetado) {
+        <article class="bloco">
+          <h3>Quem é afetado</h3>
+          <p><app-texto-com-termos [texto]="resumo.quemEAfetado" [termos]="resumo.termosExplicados" /></p>
+        </article>
+      }
+      @if (resumo.comoSeraAplicada) {
+        <article class="bloco">
+          <h3>Como será aplicada</h3>
+          <p><app-texto-com-termos [texto]="resumo.comoSeraAplicada" [termos]="resumo.termosExplicados" /></p>
+        </article>
+      }
+    </div>
+
+    @if (resumo.impactos.length) {
+      <h3>Impactos prováveis</h3>
+      <ul class="impactos">
+        @for (impacto of resumo.impactos; track impacto.area) {
+          <li class="bloco">
+            <div class="impacto-titulo">
+              <strong>{{ impacto.area }}</strong>
+              <span class="selo certeza" [attr.data-certeza]="impacto.certeza">{{ rotuloCerteza(impacto.certeza) }}</span>
+            </div>
+            <app-texto-com-termos [texto]="impacto.descricao" [termos]="resumo.termosExplicados" />
+          </li>
+        }
+      </ul>
+    }
+
+    <p class="aviso-ia">{{ resumo.aviso }}</p>
+  } @else if (gerando()) {
+    <div class="processando" role="status">
+      <div class="processando-cabecalho">
+        <span class="indicador" aria-hidden="true"></span>
+        <strong>{{ etapa() }}</strong>
+        <span class="tempo">{{ segundosDecorridos() }} s</span>
+      </div>
+      <div
+        class="barra"
+        role="progressbar"
+        aria-label="Progresso do resumo"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="progresso()"
+      >
+        <div class="preenchimento" [style.width.%]="progresso()"></div>
+      </div>
+      <p class="dica">Costuma levar menos de um minuto. Você pode continuar lendo a página enquanto isso.</p>
+    </div>
+  } @else {
+    <div class="convite">
+      <div>
+        <h2>Entenda esta proposta</h2>
+        <p>O que muda na prática, quem é afetado e como vai funcionar, explicado em poucas linhas e sem juridiquês.</p>
+      </div>
+      <button class="botao gerar" type="button" (click)="gerar()">Explicar esta proposta</button>
+    </div>
+  }
+
+  @if (erro(); as mensagem) {
+    <p class="erro" role="alert">{{ mensagem }}</p>
+  }
+</section>

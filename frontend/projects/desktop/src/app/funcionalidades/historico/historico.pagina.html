@@ -1,0 +1,26 @@
+<header class="titulo">
+  <h1>Histórico</h1>
+  @if (consultas()?.length) {
+    <button class="botao botao-secundario" type="button" (click)="limpar()">Limpar histórico</button>
+  }
+</header>
+
+@if (erro(); as mensagem) {
+  <p class="erro" role="alert">{{ mensagem }}</p>
+}
+
+@if (consultas(); as consultas) {
+  <ul class="resultados">
+    @for (consulta of consultas; track consulta.proposicao.id) {
+      <li class="cartao">
+        <app-cartao-proposicao [proposicao]="consulta.proposicao">
+          <span class="data">· consultada em {{ consulta.consultadaEm | date: 'dd/MM/yyyy HH:mm' }}</span>
+        </app-cartao-proposicao>
+      </li>
+    } @empty {
+      <li class="vazio">Nenhuma proposição consultada ainda. As que você abrir aparecem aqui.</li>
+    }
+  </ul>
+} @else if (!erro()) {
+  <p aria-live="polite">Carregando…</p>
+}

@@ -1,0 +1,97 @@
+{
+  "name": "legislacao-ao-alcance",
+  "productName": "Legislação ao Alcance",
+  "version": "0.1.0",
+  "description": "Acompanhe proposições da Câmara dos Deputados com resumos em linguagem simples gerados pela IA Jurema.",
+  "private": true,
+  "main": "src/principal.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "ELECTRON_START_URL=http://localhost:4200 electron .",
+    "medir": "TCC_MEDIR=1 electron .",
+    "dist": "electron-builder",
+    "preparar-runtimes": "../scripts/gerar-jre.sh",
+    "preparar-runtimes:windows": "../scripts/gerar-jre.sh windows-amd64",
+    "instalador:linux": "electron-builder --linux",
+    "instalador:windows": "electron-builder --win"
+  },
+  "build": {
+    "appId": "br.tcc.camara.desktop",
+    "files": [
+      "src/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend/target/tcc-camara-backend.jar",
+        "to": "backend/tcc-camara-backend.jar"
+      },
+      {
+        "from": "../frontend/dist/desktop/browser",
+        "to": "renderer"
+      },
+      {
+        "from": "build/runtimes/${os}/jre",
+        "to": "jre"
+      }
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "rpm",
+        "AppImage"
+      ],
+      "category": "Education",
+      "executableName": "legislacao-ao-alcance",
+      "maintainer": "juliocauan",
+      "synopsis": "Proposições da Câmara com resumos em linguagem simples",
+      "desktop": {
+        "entry": {
+          "Name": "Legislação ao Alcance",
+          "Comment": "Acompanhe proposições da Câmara dos Deputados com resumos em linguagem simples gerados pela IA Jurema."
+        }
+      },
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "artifactName": "${name}-${version}-${arch}.${ext}",
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": [
+        "pt_BR"
+      ],
+      "language": "1046",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Legislação ao Alcance",
+      "uninstallDisplayName": "Legislação ao Alcance",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "${name}-${version}-instalador.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": {
+    "name": "juliocauan"
+  },
+  "homepage": "https://dadosabertos.camara.leg.br",
+  "desktopName": "legislacao-ao-alcance.desktop"
+}

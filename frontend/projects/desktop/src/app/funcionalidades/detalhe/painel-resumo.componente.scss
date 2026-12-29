@@ -1,0 +1,142 @@
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: var(--cor-primaria);
+}
+
+.destaque {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+}
+
+.blocos,
+.impactos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.blocos {
+  margin-bottom: 1.25rem;
+}
+
+.bloco {
+  padding: 0.85rem 1rem;
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+
+  p {
+    margin: 0;
+  }
+}
+
+.impactos {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.impacto-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.certeza[data-certeza='BAIXA'] {
+  background: var(--cor-alerta-suave);
+  color: var(--cor-alerta);
+}
+
+.aviso-ia {
+  margin: 1.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--cor-apagada);
+}
+
+.convite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  p {
+    margin: 0;
+    color: var(--cor-apagada);
+  }
+}
+
+.processando {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.processando-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.indicador {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--cor-primaria-suave);
+  border-top-color: var(--cor-primaria);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+.tempo {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-apagada);
+}
+
+.barra {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--cor-primaria-suave);
+  overflow: hidden;
+}
+
+.preenchimento {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cor-primaria), #2e8b60, var(--cor-primaria));
+  background-size: 200% 100%;
+  animation: brilho 1.6s linear infinite;
+  transition: width 1s linear;
+}
+
+.dica {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cor-apagada);
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes brilho {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicador,
+  .preenchimento {
+    animation: none;
+  }
+}
